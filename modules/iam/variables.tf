@@ -9,6 +9,12 @@ variable "teamlead_members" {
   default     = []
 }
 
+variable "teamlead_roles" {
+  description = "Project roles granted to every member of teamlead_members"
+  type        = list(string)
+  default     = ["roles/editor"]
+}
+
 variable "developer_members" {
   description = "List of members for developer role"
   type        = list(string)
@@ -78,6 +84,12 @@ variable "create_single_gitlab_account" {
   description = "Whether to create single gitlab service account"
   type        = bool
   default     = false
+}
+
+variable "gitlab_roles" {
+  description = "Project roles granted to the single gitlab service account (used when create_single_gitlab_account is true)"
+  type        = list(string)
+  default     = ["roles/editor"]
 }
 
 variable "generate_gitlab_ci_keys" {
