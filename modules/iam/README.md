@@ -46,8 +46,10 @@
 | <a name="input_generate_api_keys"></a> [generate\_api\_keys](#input\_generate\_api\_keys) | Whether to generate keys for gitlab CD service account | `bool` | `false` | no |
 | <a name="input_generate_gitlab_cd_keys"></a> [generate\_gitlab\_cd\_keys](#input\_generate\_gitlab\_cd\_keys) | Whether to generate keys for gitlab CD service account | `bool` | `false` | no |
 | <a name="input_generate_gitlab_ci_keys"></a> [generate\_gitlab\_ci\_keys](#input\_generate\_gitlab\_ci\_keys) | Whether to generate keys for gitlab CI service account | `bool` | `false` | no |
+| <a name="input_gitlab_roles"></a> [gitlab\_roles](#input\_gitlab\_roles) | Project roles granted to the single gitlab service account (used when create\_single\_gitlab\_account is true) | `list(string)` | <pre>[<br/>  "roles/editor"<br/>]</pre> | no |
 | <a name="input_project_id"></a> [project\_id](#input\_project\_id) | Project id where service account will be created | `string` | n/a | yes |
 | <a name="input_teamlead_members"></a> [teamlead\_members](#input\_teamlead\_members) | List of members for teamlead role | `list(string)` | `[]` | no |
+| <a name="input_teamlead_roles"></a> [teamlead\_roles](#input\_teamlead\_roles) | Project roles granted to every member of teamlead\_members | `list(string)` | <pre>[<br/>  "roles/editor"<br/>]</pre> | no |
 
 ## Outputs
 

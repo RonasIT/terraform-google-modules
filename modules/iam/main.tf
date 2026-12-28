@@ -5,7 +5,7 @@ module "gitlab" {
   names         = ["gitlab"]
   description   = "Service account for Gitlab CI/CD"
   generate_keys = true
-  project_roles = ["${var.project_id}=>roles/editor"]
+  project_roles = [for role in var.gitlab_roles : "${var.project_id}=>${role}"]
   count         = var.create_single_gitlab_account ? 1 : 0
 }
 
@@ -85,9 +85,7 @@ module "teamlead" {
   source   = "terraform-google-modules/iam/google//modules/projects_iam"
   version  = "~> 8.3"
   projects = [var.project_id]
-  bindings = {
-    "roles/editor" = var.teamlead_members
-  }
+  bindings = { for role in var.teamlead_roles : role => var.teamlead_members }
 }
 
 module "cluster_viewer" {
